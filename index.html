@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agrinho 2026 — Agro Forte, Futuro Sustentável</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    :root {
+      --verde-escuro: #1a3a1a;
+      --verde-meio: #2d6a2d;
+      --verde-vivo: #4caf50;
+      --verde-claro: #a8d5a2;
+      --terra: #8b5e3c;
+      --terra-clara: #d4a574;
+      --ouro: #f4c542;
+      --creme: #fdf8f0;
+      --branco: #ffffff;
+      --texto-escuro: #1a2e1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--creme);
+      color: var(--texto-escuro);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(26,58,26,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(76,175,80,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--ouro);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--verde-claro); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--verde-claro);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--ouro); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--verde-escuro);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(76,175,80,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(139,94,60,0.25) 0%, transparent 55%),
+        linear-gradient(160deg, #0d2210 0%, #1a3a1a 40%, #0d2210 100%);
+    }
+    .hero-circles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-circles span {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(76,175,80,0.15);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    .hero-circles span:nth-child(1) { width: 600px; height: 600px; top: -100px; right: -100px; animation-delay: 0s; }
+    .hero-circles span:nth-child(2) { width: 400px; height: 400px; top: 50px; right: 50px; animation-delay: 2s; }
+    .hero-circles span:nth-child(3) { width: 200px; height: 200px; top: 150px; right: 200px; animation-delay: 4s; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+      padding: 0 60px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1s ease forwards 0.3s;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(244,197,66,0.15);
+      border: 1px solid rgba(244,197,66,0.4);
+      color: var(--ouro);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      line-height: 1.08;
+      color: var(--branco);
+      margin-bottom: 16px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--verde-vivo);
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      color: var(--terra-clara);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(168,213,162,0.85);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 44px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--verde-vivo);
+      color: var(--verde-escuro);
+      padding: 14px 34px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--ouro); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(168,213,162,0.5);
+      color: var(--verde-claro);
+      padding: 14px 34px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--verde-vivo); color: var(--verde-vivo); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      right: 60px;
+      display: flex;
+      gap: 40px;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.8s;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--ouro);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--verde-claro);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(168,213,162,0.6);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: rgba(76,175,80,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--verde-vivo);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollAnim {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--verde-vivo);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: #4a6a4a;
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* ── TEMA ── */
+    #tema {
+      background: var(--branco);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .tema-visual {
+      position: relative;
+      height: 480px;
+    }
+    .tema-card {
+      position: absolute;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .tema-card-main {
+      width: 68%;
+      height: 340px;
+      top: 0; left: 0;
+      background: linear-gradient(135deg, var(--verde-escuro), var(--verde-meio));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+    .tema-card-accent {
+      width: 50%;
+      height: 200px;
+      bottom: 0; right: 0;
+      background: linear-gradient(135deg, var(--terra), var(--terra-clara));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .tema-card-small {
+      width: 28%;
+      height: 160px;
+      bottom: 60px; left: 60%;
+      background: var(--ouro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-radius: 50%;
+    }
+    .tema-text { display: flex; flex-direction: column; gap: 28px; }
+    .tema-pilares { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .pilar {
+      background: var(--creme);
+      border: 1px solid rgba(76,175,80,0.2);
+      border-radius: 8px;
+      padding: 18px;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .pilar:hover { border-color: var(--verde-vivo); transform: translateY(-3px); }
+    .pilar-icon { font-size: 1.6rem; margin-bottom: 8px; color: var(--verde-vivo); }
+    .pilar-title { font-weight: 500; font-size: 0.9rem; margin-bottom: 4px; }
+    .pilar-desc { font-size: 0.8rem; color: #6a8a6a; line-height: 1.5; }
+
+    /* ── PILARES DESTAQUE ── */
+    #pilares {
+      background: var(--verde-escuro);
+      color: var(--branco);
+    }
+    #pilares .section-title { color: var(--branco); }
+    #pilares .section-desc { color: rgba(168,213,162,0.8); }
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 60px;
+    }
+    .pilar-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(76,175,80,0.2);
+      border-radius: 12px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .pilar-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--verde-vivo);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .pilar-card:hover { background: rgba(76,175,80,0.08); border-color: rgba(76,175,80,0.5); transform: translateY(-6px); }
+    .pilar-card:hover::before { transform: scaleX(1); }
+    .pilar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: rgba(76,175,80,0.15);
+      font-weight: 900;
+      position: absolute;
+      top: 20px; right: 24px;
+      line-height: 1;
+    }
+    .pilar-emoji { font-size: 2.4rem; margin-bottom: 20px; color: var(--verde-vivo); }
+    .pilar-emoji i { font-size: inherit; }
+    .pilar-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: var(--branco);
+    }
+    .pilar-card-desc { font-size: 0.88rem; color: rgba(168,213,162,0.75); line-height: 1.7; }
+
+    /* ── DADOS ── */
+    #dados {
+      background: var(--creme);
+      text-align: center;
+    }
+    #dados .section-title,
+    #dados .section-desc { max-width: 700px; margin-left: auto; margin-right: auto; }
+    .dados-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .dado-card {
+      background: var(--branco);
+      border: 1px solid rgba(76,175,80,0.12);
+      border-radius: 12px;
+      padding: 36px 24px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .dado-card:hover { box-shadow: 0 12px 40px rgba(26,58,26,0.1); transform: translateY(-4px); }
+    .dado-icon { font-size: 2.4rem; margin-bottom: 16px; color: var(--verde-vivo); }
+    .dado-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--verde-meio);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .dado-desc { font-size: 0.82rem; color: #6a8a6a; line-height: 1.5; }
+
+    /* ── BOAS PRÁTICAS ── */
+    #praticas { background: var(--branco); }
+    .praticas-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+    .praticas-intro { position: sticky; top: 100px; }
+    .praticas-lista { display: flex; flex-direction: column; gap: 20px; }
+    .pratica-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px;
+      border: 1px solid rgba(76,175,80,0.12);
+      border-radius: 10px;
+      align-items: flex-start;
+      transition: background 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+    .pratica-item:hover { background: var(--creme); border-color: rgba(76,175,80,0.4); }
+    .pratica-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(76,175,80,0.1);
+      border: 1px solid rgba(76,175,80,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--verde-meio);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .pratica-body {}
+    .pratica-title { font-weight: 500; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .pratica-title i { color: var(--verde-vivo); font-size: 1rem; }
+    .pratica-desc { font-size: 0.87rem; color: #5a7a5a; line-height: 1.6; }
+
+    /* ── QUIZ ── */
+    #quiz {
+      background: linear-gradient(135deg, var(--verde-escuro), #0d2210);
+      color: var(--branco);
+      text-align: center;
+    }
+    #quiz .section-title { color: var(--branco); }
+    #quiz .section-desc { color: rgba(168,213,162,0.8); margin: 0 auto 50px; }
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(76,175,80,0.25);
+      border-radius: 16px;
+      padding: 48px;
+    }
+    .quiz-progress-bar {
+      height: 4px;
+      background: rgba(76,175,80,0.2);
+      border-radius: 2px;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--verde-vivo);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .quiz-option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(76,175,80,0.2);
+      border-radius: 8px;
+      padding: 14px 20px;
+      text-align: left;
+      color: var(--verde-claro);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .quiz-option:hover:not(:disabled) { background: rgba(76,175,80,0.12); border-color: rgba(76,175,80,0.5); }
+    .quiz-option.correta { background: rgba(76,175,80,0.2); border-color: var(--verde-vivo); color: var(--branco); }
+    .quiz-option.errada { background: rgba(255,80,80,0.15); border-color: rgba(255,80,80,0.5); color: #ffaaaa; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-feedback {
+      font-size: 0.88rem;
+      min-height: 1.4em;
+      color: var(--verde-claro);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .quiz-nav { display: flex; justify-content: center; gap: 12px; }
+    .btn-quiz {
+      background: var(--verde-vivo);
+      color: var(--verde-escuro);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-quiz:hover { background: var(--ouro); transform: translateY(-2px); }
+    .btn-quiz:disabled { opacity: 0.4; cursor: default; transform: none; }
+    .quiz-resultado {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .resultado-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--ouro);
+      font-weight: 900;
+    }
+    .resultado-msg { font-size: 1.1rem; color: var(--verde-claro); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1a0d;
+      color: rgba(168,213,162,0.7);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      border-top: 1px solid rgba(76,175,80,0.1);
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 14px; }
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; max-width: 300px; }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--verde-vivo);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      color: rgba(168,213,162,0.65);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-col a:hover { color: var(--verde-claro); }
+    .footer-bottom {
+      background: #0d1a0d;
+      text-align: center;
+      padding: 20px 60px;
+      font-size: 0.78rem;
+      color: rgba(168,213,162,0.35);
+      border-top: 1px solid rgba(76,175,80,0.07);
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      #tema { grid-template-columns: 1fr; gap: 40px; }
+      .tema-visual { height: 280px; }
+      .pilares-grid { grid-template-columns: 1fr; gap: 16px; }
+      .dados-grid { grid-template-columns: 1fr 1fr; }
+      .praticas-layout { grid-template-columns: 1fr; gap: 40px; }
+      .praticas-intro { position: static; }
+      footer { grid-template-columns: 1fr; gap: 36px; padding: 40px 24px; }
+      .hero-content { padding: 0 24px; }
+      .hero-stats { right: 24px; bottom: 40px; gap: 20px; }
+      .scroll-indicator { left: 24px; }
+    }
+    @media (max-width: 600px) {
+      .dados-grid { grid-template-columns: 1fr; }
+      .quiz-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Agrinho <span>2026</span></div>
+    <ul class="nav-links">
+      <li><a href="#tema">Tema</a></li>
+      <li><a href="#pilares">Pilares</a></li>
+      <li><a href="#dados">Dados</a></li>
+      <li><a href="#praticas">Práticas</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circles">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-seedling"></i> Agrinho 2026 — Paraná</div>
+      <h1 class="hero-title">
+        <em>Agro Forte,</em><br>Futuro Sustentável
+      </h1>
+      <p class="hero-subtitle">Equilíbrio entre Produção e Meio Ambiente</p>
+      <p class="hero-desc">
+        Um programa que une educação, campo e cidade para construir um futuro onde a agropecuária
+        brasileira floresce em harmonia com a natureza. Conheça, aprenda e faça parte dessa transformação.
+      </p>
+      <div class="hero-btns">
+        <a href="#tema" class="btn-primary">Explorar o Tema</a>
+        <a href="#quiz" class="btn-outline">Fazer o Quiz</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Anos de história</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1M+</div>
+        <div class="stat-label">Alunos participantes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">399</div>
+        <div class="stat-label">Municípios no PR</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      Role para explorar
+    </div>
+  </section>
+
+  <!-- TEMA -->
+  <section id="tema">
+    <div class="tema-visual reveal">
+      <div class="tema-card tema-card-main"><i class="fa-solid fa-wheat-awn" style="font-size:5rem;color:rgba(168,213,162,0.7)"></i></div>
+      <div class="tema-card tema-card-small"><i class="fa-solid fa-sun" style="font-size:2.6rem;color:var(--verde-escuro)"></i></div>
+      <div class="tema-card tema-card-accent"><i class="fa-solid fa-leaf" style="font-size:3.5rem;color:rgba(255,255,255,0.8)"></i></div>
+    </div>
+    <div class="tema-text">
+      <div>
+        <p class="section-label">Sobre o Tema</p>
+        <h2 class="section-title reveal">O campo como guardião do futuro</h2>
+        <p class="section-desc reveal">
+          O tema central do Agrinho 2026 convida estudantes e educadores a refletirem sobre como a
+          agricultura moderna pode ser altamente produtiva sem comprometer os recursos naturais
+          para as gerações futuras. É possível — e necessário — produzir mais com menos impacto.
+        </p>
+      </div>
+      <div class="tema-pilares reveal">
+        <div class="pilar">
+          <div class="pilar-icon"><i class="fa-solid fa-tractor"></i></div>
+          <div class="pilar-title">Produção Responsável</div>
+          <div class="pilar-desc">Técnicas modernas que maximizam a colheita com uso racional dos recursos.</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon"><i class="fa-solid fa-droplet"></i></div>
+          <div class="pilar-title">Uso da Água</div>
+          <div class="pilar-desc">Irrigação inteligente e preservação de nascentes e rios.</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon"><i class="fa-solid fa-dove"></i></div>
+          <div class="pilar-title">Biodiversidade</div>
+          <div class="pilar-desc">Integração das lavouras com a fauna e flora nativas.</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <div class="pilar-title">Clima e Carbono</div>
+          <div class="pilar-desc">Práticas agrícolas que sequestram carbono e mitigam mudanças climáticas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES -->
+  <section id="pilares">
+    <p class="section-label reveal">Os 3 Pilares</p>
+    <h2 class="section-title reveal">Sustentando o amanhã</h2>
+    <p class="section-desc reveal">
+      O Agrinho 2026 estrutura seu tema em três grandes pilares que orientam a reflexão e a ação
+      de toda a comunidade escolar.
+    </p>
+    <div class="pilares-grid">
+      <div class="pilar-card reveal">
+        <div class="pilar-num">01</div>
+        <div class="pilar-emoji"><i class="fa-solid fa-tractor"></i></div>
+        <h3 class="pilar-card-title">Agro Forte</h3>
+        <p class="pilar-card-desc">
+          O Brasil é uma das maiores potências agrícolas do mundo. O Agrinho celebra o protagonismo
+          do campo, a tecnologia que transforma lavouras e a inovação que torna a produção mais
+          eficiente, competitiva e justa para o agricultor.
+        </p>
+      </div>
+      <div class="pilar-card reveal">
+        <div class="pilar-num">02</div>
+        <div class="pilar-emoji"><i class="fa-solid fa-leaf"></i></div>
+        <h3 class="pilar-card-title">Futuro Sustentável</h3>
+        <p class="pilar-card-desc">
+          Sustentabilidade não é obstáculo — é vantagem competitiva. Práticas como agrofloresta,
+          plantio direto e integração lavoura-pecuária-floresta mostram que produzir bem e cuidar
+          da natureza andam juntos.
+        </p>
+      </div>
+      <div class="pilar-card reveal">
+        <div class="pilar-num">03</div>
+        <div class="pilar-emoji"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h3 class="pilar-card-title">Equilíbrio</h3>
+        <p class="pilar-card-desc">
+          O grande desafio do século XXI é encontrar o ponto de equilíbrio entre alimentar
+          10 bilhões de pessoas e preservar os ecossistemas. A educação é a chave para construir
+          essa consciência desde a infância.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DADOS -->
+  <section id="dados">
+    <p class="section-label reveal">Números que Importam</p>
+    <h2 class="section-title reveal">O agro e o meio ambiente em números</h2>
+    <p class="section-desc reveal">
+      Entender a dimensão do desafio é o primeiro passo para agir. Veja por que o equilíbrio entre
+      produção e natureza é urgente e possível.
+    </p>
+    <div class="dados-grid">
+      <div class="dado-card reveal">
+        <div class="dado-icon"><i class="fa-solid fa-seedling"></i></div>
+        <div class="dado-num" data-target="33">0</div>
+        <div class="dado-desc">% dos solos agrícolas mundiais estão degradados — e podem ser recuperados</div>
+      </div>
+      <div class="dado-card reveal">
+        <div class="dado-icon"><i class="fa-solid fa-droplet"></i></div>
+        <div class="dado-num" data-target="70">0</div>
+        <div class="dado-desc">% da água doce mundial é consumida pela agricultura — eficiência é essencial</div>
+      </div>
+      <div class="dado-card reveal">
+        <div class="dado-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+        <div class="dado-num" data-target="26">0</div>
+        <div class="dado-desc">% das emissões globais de gases de efeito estufa vêm do sistema alimentar</div>
+      </div>
+      <div class="dado-card reveal">
+        <div class="dado-icon"><i class="fa-solid fa-earth-americas"></i></div>
+        <div class="dado-num" data-target="60">0</div>
+        <div class="dado-desc">% a mais de alimentos serão necessários até 2050 para alimentar o mundo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOAS PRÁTICAS -->
+  <section id="praticas">
+    <p class="section-label reveal">Boas Práticas</p>
+    <h2 class="section-title reveal">O que podemos fazer agora?</h2>
+    <div class="praticas-layout">
+      <div class="praticas-intro">
+        <p class="section-desc reveal">
+          Da escola à lavoura, cada atitude conta. Conheça práticas sustentáveis que já transformam
+          o campo brasileiro e podem inspirar ações no seu dia a dia.
+        </p>
+      </div>
+      <div class="praticas-lista">
+        <div class="pratica-item reveal">
+          <div class="pratica-num">1</div>
+          <div class="pratica-body">
+            <div class="pratica-title"><i class="fa-solid fa-seedling"></i> Plantio Direto</div>
+            <div class="pratica-desc">Técnica que evita o revolvimento do solo, reduz a erosão, aumenta a matéria orgânica e economiza combustível. O Brasil é líder mundial nessa prática.</div>
+          </div>
+        </div>
+        <div class="pratica-item reveal">
+          <div class="pratica-num">2</div>
+          <div class="pratica-body">
+            <div class="pratica-title"><i class="fa-solid fa-tree"></i> Agrofloresta</div>
+            <div class="pratica-desc">Integração de árvores e cultivos agrícolas no mesmo espaço, restaurando ecossistemas enquanto gera renda para o produtor.</div>
+          </div>
+        </div>
+        <div class="pratica-item reveal">
+          <div class="pratica-num">3</div>
+          <div class="pratica-body">
+            <div class="pratica-title"><i class="fa-solid fa-droplet"></i> Irrigação por Gotejamento</div>
+            <div class="pratica-desc">Entrega água direto na raiz da planta, reduzindo o desperdício em até 60% comparado à irrigação convencional.</div>
+          </div>
+        </div>
+        <div class="pratica-item reveal">
+          <div class="pratica-num">4</div>
+          <div class="pratica-body">
+            <div class="pratica-title"><i class="fa-solid fa-cow"></i> Integração Lavoura-Pecuária-Floresta (ILPF)</div>
+            <div class="pratica-desc">Sistema que combina produção agrícola, pecuária e florestal na mesma área, diversificando a renda e sequestrado carbono.</div>
+          </div>
+        </div>
+        <div class="pratica-item reveal">
+          <div class="pratica-num">5</div>
+          <div class="pratica-body">
+            <div class="pratica-title"><i class="fa-solid fa-recycle"></i> Compostagem e Orgânicos</div>
+            <div class="pratica-desc">Transformar resíduos orgânicos em adubo natural reduz o uso de fertilizantes químicos e devolve nutrientes ao solo.</div>
+          </div>
+        </div>
+        <div class="pratica-item reveal">
+          <div class="pratica-num">6</div>
+          <div class="pratica-body">
+            <div class="pratica-title"><i class="fa-solid fa-bugs"></i> Preservação de Polinizadores</div>
+            <div class="pratica-desc">Abelhas e outros insetos polinizam 75% das culturas alimentares do mundo. Protegê-los é proteger nossa alimentação.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <p class="section-label reveal">Teste seu Conhecimento</p>
+    <h2 class="section-title reveal">Quiz Agrinho 2026</h2>
+    <p class="section-desc reveal">Descubra o quanto você sabe sobre agro e sustentabilidade!</p>
+    <div class="quiz-box reveal" id="quizBox">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgress"></div>
+      </div>
+      <div id="quizContent">
+        <p class="quiz-question" id="quizPergunta"></p>
+        <div class="quiz-options" id="quizOpcoes"></div>
+        <p class="quiz-feedback" id="quizFeedback"></p>
+        <div class="quiz-nav">
+          <button class="btn-quiz" id="btnProximo" disabled>Próxima <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="quiz-resultado" id="quizResultado">
+        <div style="font-size:3rem;color:var(--ouro)"><i class="fa-solid fa-trophy"></i></div>
+        <div class="resultado-num" id="resultadoNum"></div>
+        <div class="resultado-msg" id="resultadoMsg"></div>
+        <button class="btn-quiz" onclick="reiniciarQuiz()"><i class="fa-solid fa-rotate-right"></i> Jogar novamente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <span class="nav-logo">Agrinho <span>2026</span></span>
+      <p class="footer-desc">
+        Programa educacional do Sistema FAEP/SENAR-PR que conecta campo e cidade,
+        promovendo educação para o desenvolvimento sustentável no Paraná e no Brasil.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#tema"><i class="fa-solid fa-leaf"></i> O Tema</a></li>
+        <li><a href="#pilares"><i class="fa-solid fa-layer-group"></i> Os Pilares</a></li>
+        <li><a href="#dados"><i class="fa-solid fa-chart-bar"></i> Dados e Fatos</a></li>
+        <li><a href="#praticas"><i class="fa-solid fa-seedling"></i> Boas Práticas</a></li>
+        <li><a href="#quiz"><i class="fa-solid fa-circle-question"></i> Quiz</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Saiba Mais</h4>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Programa Agrinho</a></li>
+        <li><a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> SENAR-PR</a></li>
+        <li><a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Agropecuária Sustentável</a></li>
+        <li><a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Material Didático</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    © 2026 Agrinho — Agro Forte, Futuro Sustentável. Desenvolvido para fins educacionais.
+  </div>
+
+  <script>
+    // ── REVEAL ON SCROLL ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), 0);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── COUNTER ANIMATION ──
+    const counters = document.querySelectorAll('[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = +el.dataset.target;
+          let current = 0;
+          const step = target / 60;
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = Math.floor(current) + '%';
+          }, 16);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+
+    // ── QUIZ ──
+    const perguntas = [
+      {
+        q: "Qual técnica evita o revolvimento do solo e reduz a erosão, sendo o Brasil líder mundial em sua adoção?",
+        opcoes: ["Plantio convencional", "Plantio direto", "Hidroponia", "Coivara"],
+        correta: 1,
+        explicacao: "O plantio direto mantém a palha sobre o solo, protegendo-o da erosão e melhorando sua qualidade ao longo do tempo. O Brasil lidera mundialmente essa técnica."
+      },
+      {
+        q: "Que porcentagem da água doce mundial é consumida pela agricultura?",
+        opcoes: ["30%", "50%", "70%", "90%"],
+        correta: 2,
+        explicacao: "Cerca de 70% da água doce extraída no mundo vai para a agricultura. Por isso, práticas de irrigação eficiente são tão importantes."
+      },
+      {
+        q: "O que é o sistema ILPF, prática sustentável muito adotada no Brasil?",
+        opcoes: [
+          "Irrigação com Laser e Pivô Florestal",
+          "Integração Lavoura-Pecuária-Floresta",
+          "Instituto Lateral de Preservação Fundiária",
+          "Irrigação Legal para Pequenos Fazendeiros"
+        ],
+        correta: 1,
+        explicacao: "A ILPF integra produção de grãos, criação de animais e árvores na mesma área, diversificando a renda do agricultor e sequestando carbono do ar."
+      },
+      {
+        q: "Qual inseto é responsável por polinizar cerca de 75% das culturas alimentares do mundo?",
+        opcoes: ["Borboleta", "Formiga", "Abelha", "Besouro"],
+        correta: 2,
+        explicacao: "As abelhas são polinizadores essenciais. Sem elas, a produção de frutas, legumes e oleaginosas seria drasticamente reduzida."
+      },
+      {
+        q: "O tema do Agrinho 2026 fala em equilíbrio entre produção e meio ambiente. Qual destas práticas NÃO contribui para esse equilíbrio?",
+        opcoes: [
+          "Compostagem de resíduos orgânicos",
+          "Preservação de matas ciliares",
+          "Queimadas para limpeza de terreno",
+          "Rotação de culturas"
+        ],
+        correta: 2,
+        explicacao: "As queimadas destroem a camada fértil do solo, eliminam biodiversidade e emitem CO₂. É uma prática que desequilibra o ambiente e deve ser abandonada."
+      }
+    ];
+
+    let atual = 0;
+    let pontos = 0;
+    let respondeu = false;
+
+    function renderQuiz() {
+      respondeu = false;
+      document.getElementById('btnProximo').disabled = true;
+      document.getElementById('quizFeedback').textContent = '';
+      const p = perguntas[atual];
+      document.getElementById('quizPergunta').textContent = `${atual + 1}. ${p.q}`;
+      document.getElementById('quizProgress').style.width = `${((atual) / perguntas.length) * 100}%`;
+      const ops = document.getElementById('quizOpcoes');
+      ops.innerHTML = '';
+      p.opcoes.forEach((op, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = op;
+        btn.onclick = () => responder(i, btn);
+        ops.appendChild(btn);
+      });
+      document.getElementById('btnProximo').innerHTML =
+        atual === perguntas.length - 1 ? 'Ver resultado <i class="fa-solid fa-check"></i>' : 'Próxima <i class="fa-solid fa-arrow-right"></i>';
+    }
+
+    function responder(escolha, btn) {
+      if (respondeu) return;
+      respondeu = true;
+      const p = perguntas[atual];
+      const opcoes = document.querySelectorAll('.quiz-option');
+      opcoes.forEach(b => b.disabled = true);
+      if (escolha === p.correta) {
+        btn.classList.add('correta');
+        pontos++;
+        document.getElementById('quizFeedback').innerHTML = '<i class="fa-solid fa-circle-check"></i> Correto! ' + p.explicacao;
+        document.getElementById('quizFeedback').style.color = '#88cc88';
+      } else {
+        btn.classList.add('errada');
+        opcoes[p.correta].classList.add('correta');
+        document.getElementById('quizFeedback').innerHTML = '<i class="fa-solid fa-circle-xmark"></i> ' + p.explicacao;
+        document.getElementById('quizFeedback').style.color = '#ffaaaa';
+      }
+      document.getElementById('btnProximo').disabled = false;
+    }
+
+    document.getElementById('btnProximo').onclick = () => {
+      if (!respondeu) return;
+      atual++;
+      if (atual < perguntas.length) {
+        renderQuiz();
+      } else {
+        mostrarResultado();
+      }
+    };
+
+    function mostrarResultado() {
+      document.getElementById('quizProgress').style.width = '100%';
+      document.getElementById('quizContent').style.display = 'none';
+      const res = document.getElementById('quizResultado');
+      res.style.display = 'flex';
+      document.getElementById('resultadoNum').textContent = `${pontos}/${perguntas.length}`;
+      const msgs = [
+        "Continue estudando! O campo e a natureza precisam de você.",
+        "Bom começo! Explore mais sobre agro e sustentabilidade.",
+        "Muito bem! Você já sabe bastante sobre o tema.",
+        "Excelente! Você é um verdadeiro guardião do futuro sustentável!"
+      ];
+      const idx = pontos <= 1 ? 0 : pontos <= 2 ? 1 : pontos <= 4 ? 2 : 3;
+      document.getElementById('resultadoMsg').textContent = msgs[idx];
+    }
+
+    function reiniciarQuiz() {
+      atual = 0; pontos = 0;
+      document.getElementById('quizContent').style.display = 'block';
+      document.getElementById('quizResultado').style.display = 'none';
+      renderQuiz();
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
